@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporte de Estatus DevOps — 1 al 21 de noviembre de 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#0f172a;font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 16px 60px}
+header{background:linear-gradient(120deg,#0f172a,#1e3a5f);color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:22px}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:#93c5fd}
+h2{font-size:18px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid #e2e8f0}
+h3{font-size:15px;margin:18px 0 8px;color:#1e3a5f}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:15px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kpi .n{font-size:28px;font-weight:700;line-height:1}
+.kpi .l{color:#64748b;font-size:12px;margin-top:6px;text-transform:uppercase;letter-spacing:.3px}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:13px 16px;margin:18px 0;color:#78350f;font-size:13px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin-top:0;border:0;padding:0 0 4px}
+.sub{color:#64748b;font-size:12.5px;margin-bottom:12px}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.mini div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 14px;font-size:12px;color:#475569}
+.mini b{display:block;font-size:20px;color:#0f172a}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;font-size:12.5px;margin:6px 0 10px}
+th{background:#f8fafc;text-align:left;padding:8px 10px;color:#475569;border-bottom:2px solid #e2e8f0}
+td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:hover td{background:#f8fafc}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}.wip{background:#dbeafe;color:#1e40af}.pen{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.bk{background:#e2e8f0;color:#475569}
+ul{margin:6px 0 10px;padding-left:20px}li{margin:3px 0}
+.bar{height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:#38bdf8}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;color:#94a3b8;font-size:12px;text-align:center}
+@media print{body{background:#fff}.card,.kpi{box-shadow:none}}
+</style></head>
+<body><div class="wrap">
+
+<header>
+<h1>Reporte de Estatus — Equipo DevOps</h1>
+<p>Periodo: 1 al 21 de noviembre de 2026 · Victor Serrano · Jesus Chinchillas · Minerva Hernandez · Megacable</p>
+</header>
+
+<div class="note"><b>Fuentes y alcance.</b> Tablero Jira DEV (exportación del 17-nov-2026), historial de commits del repositorio <code>Megacable-IT/devops</code> (1 al 20-nov) y la bitácora de solicitudes (<code>avancesdevops.md</code>). La conexión directa a Jira devolvió 403, por lo que las tareas Jira posteriores al 17-nov no están reflejadas; para el 18 al 21-nov solo se cuenta con commits y correos. Las horas son las registradas en Jira (acumuladas por tarea).</div>
+
+<h2>Resumen ejecutivo</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">80</div><div class="l">Tareas Jira cerradas (Victor 74 · Minerva 6)</div></div>
+<div class="kpi"><div class="n">60</div><div class="l">Commits en el repo (Jesus 43 · Victor 10 · Minerva 7)</div></div>
+<div class="kpi"><div class="n">130 h</div><div class="l">Horas Victor en tareas cerradas</div></div>
+<div class="kpi"><div class="n">15</div><div class="l">Solicitudes de equipos atendidas (§64–78)</div></div>
+<div class="kpi"><div class="n">45</div><div class="l">Tareas Jira abiertas del equipo (Victor 24 · Minerva 13 · Jesus 8)</div></div>
+</div>
+
+<h3>Hitos del periodo</h3>
+<ul>
+<li><b>Seguridad:</b> auditoría de clusters (14-nov) con planes de remediación IAM/RBAC, aislamiento por equipo, ECR, Istio y credenciales expuestas; hallazgo de referencias de dev/qa a bases de datos de producción.</li>
+<li><b>Vault/ESO:</b> HashiCorp Vault integrado con <code>eks-hybrid-sfyc-cluster-dev</code>; External Secrets Operator instalado en HA y verificado; secrets compartidos de <code>sfyc</code> migrados a Vault; migración <code>database/sfyc/qa</code> completada.</li>
+<li><b>CI/CD:</b> nuevos pipelines y backends (Megahub, mvno-att, HBO Max, edcsms, upload-tapi-saldos, mgcl-logger) y despliegues a producción de 4 APIs.</li>
+<li><b>Istio:</b> canary <code>1-29-0-native</code> con native sidecars ejecutado de punta a punta en sfyc-qa.</li>
+<li><b>Capacitación:</b> Terraform concluido y laboratorio Proxmox documentado paso a paso (Minerva).</li>
+</ul>
+
+<!-- VICTOR -->
+<div class="card">
+<h2>Victor Serrano</h2>
+<div class="sub">CI/CD, infraestructura de clusters y seguridad &amp; compliance</div>
+<div class="mini"><div><b>74</b>tareas Jira Done</div><div><b>130 h</b>registradas</div><div><b>10</b>commits</div><div><b>24</b>abiertas en Jira</div></div>
+
+<h3>Avance por epic (tareas cerradas)</h3>
+<table>
+<tr><th>Epic</th><th>Tareas</th><th>Horas</th><th>Peso</th></tr>
+<tr><td>CI/CD y Jenkins (DEV-148)</td><td>30</td><td>62 h</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+<tr><td>Infraestructura de Clusters (DEV-145)</td><td>28</td><td>32 h</td><td><div class="bar"><i style="width:52%"></i></div></td></tr>
+<tr><td>Seguridad y Compliance (DEV-147)</td><td>14</td><td>34 h</td><td><div class="bar"><i style="width:55%"></i></div></td></tr>
+<tr><td>Monitoreo y Observabilidad (DEV-146)</td><td>2</td><td>1.5 h</td><td><div class="bar"><i style="width:3%"></i></div></td></tr>
+</table>
+
+<h3>Entregables</h3>
+<table>
+<tr><th>Área</th><th>Detalle</th><th>Jira</th><th>Estatus</th></tr>
+<tr><td>CI/CD Jenkins</td><td>Pipelines/folders: enqueue de provisioning, Esims y Ring Central, asi-security, Megahub, mvno-att, int-att dequeue/enqueue, edcsms, HBO Max (4 servicios), mgcl_logger, upload-tapi-saldos; versionPrefix v4.1/v1.1; refactor de overlays Kustomize</td><td>DEV-487…496, 502, 506–508, 514–518, 529, 539–541, 549–550</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Producción</td><td>Despliegues: inn-ivr-diagnostic, int-linea-telefonica-curp, int-acs, diagnostics-sys-api</td><td>DEV-530…533</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Jenkins hardening</td><td>Rotación de secrets AWS en agentes; <code>JENKINS_URL</code>; respaldo JCasC (con/sin usuarios); credencial SSH <code>source-code-ssh</code> sin contraseña ni llaves en imagen; estandarización en sfyc; limpieza de PVC/ECR</td><td>DEV-437, 491, 511, 513, 526–528</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Clusters</td><td>Overlays sfyc2 contra sfyc2-prod (HPA, virtualservice); requests/limits en interfaces e innovación; HPA con scale-up inmediato; análisis de memoria en spring-dev; liberación de espacio en nodo QA dimme (crictl); extracción y descompilación de .jar de dimme; investigación y manifiesto del namespace <code>wtx</code> en sfyc-qa; eliminación de VirtualService mesh en 18 apps</td><td>DEV-497–499, 519–521, 534–538, 543, 545–547</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Respaldos y S3</td><td>Script de respaldo de manifiestos EKS (kubeconfig temporal) y documentación del bucket S3 compartido</td><td>DEV-509, 510</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Seguridad</td><td>Análisis hadolint/Trivy en pipeline; riesgos de Dockerfiles de devs; lista de permisos para seguridad; nuevo esquema de secrets por recurso; credenciales compartidas; inventario de BDs en ConfigMaps/Secrets; auditoría node-debug; planes de remediación IAM/RBAC, aislamiento por equipo, ECR, Istio, imágenes entre equipos y firewall</td><td>DEV-503, 504, 512, 522–524, 535, 553–558</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Observabilidad</td><td>Variables OpenTelemetry en diagnostics-sys-api; revisión de configmaps dev-interfaces</td><td>DEV-544, 548</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Redes</td><td>Documento xlsx de segmentos IP para redes; validación de conectividad a PostgreSQL dimme prod</td><td>DEV-525, 542</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Repo</td><td>Alias k9s/tmux para EKS; documentación de BDs por equipo en DEV/QA; estrategias de remediación de la auditoría; Gateway/Namespace/TLSProfile/VirtualServer de wtx en QA</td><td>—</td><td><span class="tag ok">Commits</span></td></tr>
+</table>
+
+<h3>Pendientes y riesgos</h3>
+<ul>
+<li>Abiertas: instalar Vault de secrets (DEV-166/167), enable audit logs (DEV-168), deshabilitar RBAC de <code>kubectl debug</code> (DEV-204), kubelet sfyc (DEV-211/212), Jenkins del cluster Tracker (DEV-373, <span class="tag wip">In Progress</span>), Dynatrace, correo de permisos a nodos (DEV-201).</li>
+<li><span class="tag bad">Riesgo</span> Confirmado por el DBA que hay referencias de dev/qa a bases de producción; 4 servidores sin identificar. ITSM (Juan Origel) dio seguimiento el 19-nov; falta corrección o excepción registrada (§75).</li>
+<li><span class="tag pen">Sin respuesta</span> Liberar recursos en spring-dev (§64) y pipelines de <code>mgcl-logger-sys-api</code> / <code>reintentos</code> (§73, ya cubiertos en Jira DEV-539/540).</li>
+</ul>
+</div>
+
+<!-- JESUS -->
+<div class="card">
+<h2>Jesus Chinchillas</h2>
+<div class="sub">Vault/External Secrets, Istio y operación de clusters EKS híbridos · sin tareas Jira modificadas en el periodo; el avance se toma de 43 commits</div>
+<div class="mini"><div><b>43</b>commits</div><div><b>8</b>abiertas en Jira</div></div>
+
+<table>
+<tr><th>Fecha</th><th>Tema</th><th>Resultado</th><th>Estatus</th></tr>
+<tr><td>5–6 nov</td><td>Vault HashiCorp</td><td>Telemetría y monitoreo operativos (paso 10); root token rotado y acceso humano por userpass (paso 9); cierre de tareas del paso 8; diagrama de arquitectura de Vault</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>11 nov</td><td>Vault + cluster sfyc-dev</td><td>Integración por Kubernetes auth (Opción A); runbook de reinicio de nodos híbridos en producción; corrección del playbook de tuning EKS (<code>include_role tasks_from</code>); configuración de entorno y health checks de asi-ticket</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>12 nov</td><td>Vault engines</td><td>Motor dev aplicado y verificado (vault_admin, leases, verificación SQL); esquema de rutas por proyecto, docs del motor QA y migración; virtual server de mobile-dimme en producción</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>13 nov</td><td>Onboarding / Istio</td><td>Onboarding por aplicación aplicado de punta a punta (addresses-process-webapi); verificación del canary Istio 1-29-0 y runbook de baja de wtx; configuración de QA</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>15 nov</td><td>WinterX</td><td>README inicial y diagrama de arquitectura del extractor</td><td><span class="tag wip">Inicial</span></td></tr>
+<tr><td>17 nov</td><td>ESO / Istio</td><td>Evaluación ESO vs VSO; ESO instalado en HA y verificado en sfyc-dev; secrets compartidos (ns <code>sfyc</code>) migrados a Vault; acceso a <code>scm/*</code>; canary <code>1-29-0-native</code> (native sidecars) ejecutado en sfyc-qa</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>20 nov</td><td>Vault QA</td><td>Migración <code>database/sfyc/qa</code> completada; AppRole y static role para API broker VB6; runbook de prerrequisitos del smoke de la API</td><td><span class="tag ok">Hecho</span></td></tr>
+<tr><td>2–4 nov</td><td>Dotfiles / tooling</td><td>Alias k9s para namespaces de spring-prod; consolidación de scripts eks/tmux; dotfiles migrados al repo <code>devops-dotfiles</code></td><td><span class="tag ok">Hecho</span></td></tr>
+</table>
+
+<h3>Pendientes y riesgos</h3>
+<ul>
+<li>Abiertas en Jira: cluster Redis para spring/qa/prod (DEV-155), revisión de documentación de upgrade de cluster (DEV-189, <span class="tag wip">In Progress</span>), upgrade de <code>eks-hybrid-tracker-cluster-dev</code> (DEV-233), correos de auditoría de <code>kubectl debug</code> y Dynatrace.</li>
+<li>Falta ejecutar el smoke de la API broker VB6 en QA y extender ESO a QA/prod. Se recomienda registrar en Jira el trabajo de Vault/ESO, hoy solo visible en git.</li>
+</ul>
+</div>
+
+<!-- MINERVA -->
+<div class="card">
+<h2>Minerva Hernandez</h2>
+<div class="sub">Seguimiento, reportes ejecutivos, documentación y capacitación</div>
+<div class="mini"><div><b>6</b>tareas Jira Done</div><div><b>7</b>commits</div><div><b>13</b>abiertas en Jira</div></div>
+
+<table>
+<tr><th>Actividad</th><th>Detalle</th><th>Jira</th><th>Estatus</th></tr>
+<tr><td>Reporte ejecutivo semanal</td><td>Reportes de avance, dataset del tablero DEV, detalle Excel y cuerpos de correo de los cortes 2, 9, 16 y 17-nov</td><td>DEV-190</td><td><span class="tag wip">Recurrente</span></td></tr>
+<tr><td>Bitácora de solicitudes</td><td>Registro y seguimiento de 15 solicitudes (§64–78): pipelines CI/CD, despliegues a pruebas/producción, VoBo de ITSM, auditoría de BDs, baja de usuario</td><td>DEV-242</td><td><span class="tag wip">En curso</span></td></tr>
+<tr><td>Revisión de desarrollos</td><td>Desarrollos Especiales, Interfaces y WinterX revisados; documentación de INN-PROCESA-EDOCTA y WinterX actualizada</td><td>DEV-260, 261, 262</td><td><span class="tag ok">Done (9-nov)</span></td></tr>
+<tr><td>Capacitación Terraform</td><td>Concluida; proyecto paso a paso (en español) para crear el laboratorio Proxmox con Terraform</td><td>DEV-182</td><td><span class="tag ok">Done (17-nov)</span></td></tr>
+<tr><td>Kubernetes</td><td>Fase 5 Home Lab Proxmox (clúster K8s multinodo) y revisión de cursos recomendados terminadas; Fase 1 (Minikube, kubectl, pods) en curso</td><td>DEV-193, 196 · 197, 124, 184</td><td><span class="tag ok">2 Done</span> <span class="tag wip">3 en curso</span></td></tr>
+<tr><td>Reuniones y correos</td><td>Seguimiento de Meets y correos pendientes</td><td>DEV-226</td><td><span class="tag wip">En curso</span></td></tr>
+</table>
+
+<h3>Pendientes</h3>
+<ul>
+<li>Curso de Kubernetes (DEV-124/184/197), documentación (DEV-242), Meets (DEV-226).</li>
+<li>Backlog: fundamentos de Ansible (DEV-346), Networking (DEV-227), CoreDNS (DEV-229), WAF (DEV-231), OpenLens (DEV-208), examen de Kubernetes (DEV-180).</li>
+</ul>
+</div>
+
+<h2>Solicitudes de equipos de desarrollo (1 al 21 de nov)</h2>
+<table>
+<tr><th>§</th><th>Solicitud</th><th>Solicitante</th><th>Estatus</th></tr>
+<tr><td>64</td><td>Liberar recursos en spring-dev</td><td>Victor Serrano</td><td><span class="tag pen">Sin respuesta</span></td></tr>
+<tr><td>65</td><td>CI/CD monorepo <code>hbo-max-backend</code> (3 servicios)</td><td>Martin Villasenor</td><td><span class="tag ok">Pipelines listos</span> <span class="tag pen">Falta validación</span></td></tr>
+<tr><td>66</td><td>CI/CD <code>int/ivr-edcsms-sys-api</code></td><td>Eder Godinez</td><td><span class="tag ok">Pipelines listos</span> <span class="tag pen">Falta validación</span></td></tr>
+<tr><td>67</td><td>CI/CD <code>int-linea-telefonica-curp-sys-api</code></td><td>Eder Godinez</td><td><span class="tag ok">VoBo prod</span></td></tr>
+<tr><td>68</td><td>3 encoladores <code>mgcl-provisioning-*-enqueue</code></td><td>Hernan Cortez</td><td><span class="tag ok">Pipelines listos</span> <span class="tag pen">Falta validación</span></td></tr>
+<tr><td>69</td><td>Revisión previa de actualización SFyC del 4-nov (identity-server en NO BUILD)</td><td>Equipo SFyC</td><td><span class="tag pen">Resultado comunicado</span></td></tr>
+<tr><td>70–71</td><td>Despliegue a pruebas <code>inn-ligas-pago-agv</code> e <code>inn-agenda-sfmk</code></td><td>Cynthia Diaz / Miguel Topete</td><td><span class="tag ok">Done en Jira</span></td></tr>
+<tr><td>72, 76</td><td>Publicación de microservicios SFyC (11 y 18-nov)</td><td>Martin Beltran</td><td><span class="tag ok">VoBo otorgado</span></td></tr>
+<tr><td>73</td><td>Pipelines <code>mgcl-logger</code> y <code>reintentos</code></td><td>Hernan Cortez</td><td><span class="tag ok">Cubierto en Jira</span></td></tr>
+<tr><td>74</td><td>CI/CD <code>upload-tapi-saldos-sys-api</code></td><td>Jorge Castro</td><td><span class="tag ok">Terminado</span> <span class="tag bad">Problema de ramas en prod</span></td></tr>
+<tr><td>75</td><td>Bases de datos dev/qa apuntando a producción</td><td>Victor / DBA</td><td><span class="tag bad">Abierto</span></td></tr>
+<tr><td>77</td><td>Despliegue a pruebas <code>inn-procesa-edocta-nvo-spring</code></td><td>Miguel Topete</td><td><span class="tag bad">Pod sin arrancar (falta ConfigMap)</span></td></tr>
+<tr><td>78</td><td>Baja del usuario <code>jeleyvaa</code> (WTX)</td><td>Guadalupe Perez</td><td><span class="tag ok">Jenkins</span> <span class="tag pen">AWS/clúster/Duo sin confirmar</span></td></tr>
+</table>
+
+<h2>Riesgos y acciones del equipo</h2>
+<table>
+<tr><th>Prioridad</th><th>Tema</th><th>Acción</th><th>Responsable</th></tr>
+<tr><td><span class="tag bad">Alta</span></td><td>Conexiones dev/qa a bases de producción</td><td>Cerrar con ITSM: corrección, copia gestionada o excepción registrada; identificar los 4 servidores</td><td>Victor</td></tr>
+<tr><td><span class="tag bad">Alta</span></td><td><code>inn-procesa-edocta-nvo-spring</code> sin arrancar</td><td>Definir el ConfigMap faltante con Innovación</td><td>Victor / Minerva</td></tr>
+<tr><td><span class="tag pen">Media</span></td><td>Validación pendiente de varios pipelines (§65–68)</td><td>Pedir confirmación a solicitantes y cerrar en Jira</td><td>Minerva</td></tr>
+<tr><td><span class="tag pen">Media</span></td><td>Vault/ESO solo documentado en git</td><td>Crear tareas Jira para el seguimiento del roll-out a QA/prod</td><td>Jesus</td></tr>
+<tr><td><span class="tag pen">Media</span></td><td>Backlog de seguridad (audit logs, RBAC <code>kubectl debug</code>, Vault de secrets)</td><td>Priorizar con base en los planes de remediación</td><td>Victor / Jesus</td></tr>
+</table>
+
+<div class="foot">Generado el 21 de diciembre de 2026 · Cobertura de datos: Jira al 17-nov, git al 20-nov</div>
+</div></body></html>
